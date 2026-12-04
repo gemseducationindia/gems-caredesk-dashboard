@@ -18,7 +18,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 URL = os.environ.get("CAREDESK_URL", "https://caredesk.gemseducationindia.com").rstrip("/")
-TOKEN = os.environ["CAREDESK_TOKEN"]
+TOKEN = os.environ["CAREDESK_TOKEN"].strip()   # a pasted secret can end with a newline
 LOGINS = "https://raw.githubusercontent.com/gemseducationindia/gems-team-productivity/main/logins.json"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
