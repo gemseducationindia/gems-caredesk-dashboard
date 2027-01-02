@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GEMS CareDesk</title>
+<link rel="icon" href="favicon.png">
+<style>
+:root{--navy:#1b2a5c;--maroon:#751e2e;--gold:#a07c2c;--ink:#111827;--ink2:#374151;--muted:#6b7280;--line:#e5e7eb;--line2:#f0f1f3;--bg:#fafafa;--green:#15803d;--amber:#b45309;--red:#b91c1c}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:13.5px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}[hidden]{display:none!important}a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,2.4vw,28px) 28px}
+.top{display:flex;align-items:center;gap:10px;height:60px;border-bottom:1px solid var(--line)}
+.top img{width:26px;height:26px}.top b{font-weight:600}.top .s{color:var(--muted)}
+.me{margin-left:auto;display:flex;gap:10px;align-items:center;color:var(--ink2);font-size:13px}
+.av{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600}
+.lnk{background:none;border:0;padding:0;cursor:pointer;color:var(--ink2)}.lnk:hover{color:var(--ink)}
+.bar{display:flex;gap:8px;align-items:center;margin:18px 0 16px;flex-wrap:wrap}
+.pill{height:30px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.pill:hover{border-color:#c9cdd6}.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%}.grp{margin-left:auto;display:flex;gap:8px}
+h2{font-size:11.5px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.k .v{font-size:24px;font-weight:600;letter-spacing:-.02em}.k .l{color:var(--muted);font-size:12px}.k .d{font-size:11.5px;margin-top:2px;color:var(--muted)}
+.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;margin-top:12px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:right;color:var(--muted);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line2);white-space:nowrap}
+th.l,td.l{text-align:left}tr.tot td{font-weight:600;border-top:1px solid var(--line);border-bottom:0}
+.hb{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}.hb .n{width:120px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .t{display:block;flex:1;height:8px;background:var(--line2);border-radius:4px;overflow:hidden}.hb .f{display:block;height:100%;background:var(--navy)}.hb .c{width:28px;text-align:right;font-weight:600}
+.cols{display:flex;align-items:flex-end;gap:10px;height:140px;padding-top:6px}.cols div{flex:1;text-align:center;font-size:11px;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.cols i{display:block;background:var(--navy);border-radius:4px 4px 0 0;margin-bottom:4px;min-height:2px}.cols i.r{background:#c7cde0}.cols b{color:var(--ink);font-weight:600;font-size:11.5px}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;border:1px solid var(--line)}
+.tag.o{color:var(--red);border-color:#f3c4c4;background:#fdf2f2}.tag.a{color:var(--amber);border-color:#f5dcb5;background:#fdf8ef}
+.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.muted{color:var(--muted)}
+.note{margin-top:14px;font-size:11.5px;color:var(--muted)}
+.banner{margin:0 0 12px;padding:10px 14px;border:1px solid #f5dcb5;background:#fdf8ef;border-radius:10px;font-size:12.5px;color:#7c4a03}
+.empty{color:var(--muted);padding:18px 0;text-align:center}
+#gate{min-height:100dvh;display:grid;place-items:center;padding:16px}
+#gate form{width:min(360px,100%);display:flex;flex-direction:column;gap:10px}
+#gate img{width:36px;height:36px}#gate h1{font-size:20px;margin:6px 0 2px;font-weight:600}
+#gate input[type=text],#gate input[type=password]{height:40px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:#fff}
+#gate .go{height:40px;border-radius:8px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+#err{color:var(--red);font-size:12.5px;min-height:18px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.top .s{display:none}}
+</style></head><body>
+
+<div id="gate" hidden><form id="signin">
+  <img src="logo.png" alt="GEMS"><h1>GEMS CareDesk</h1><div class="muted">Sign in with your Reports Hub login.</div>
+  <input type="text" id="user" placeholder="Username" autocomplete="username" required>
+  <input type="password" id="pass" placeholder="Password" autocomplete="current-password" required>
+  <label class="muted" style="font-size:12.5px"><input type="checkbox" id="keep" checked> Keep me signed in on this device</label>
+  <button class="go" id="go">Sign in</button><div id="err"></div>
+</form></div>
+
+<div id="app" hidden><div class="wrap">
+  <div class="top"><img src="logo.png" alt="GEMS"><b>GEMS CareDesk</b><span class="s">Parent feedback dashboard</span>
+    <div class="me"><a class="lnk" href="/gems-report-hub/">← Reports Hub</a><span class="muted">·</span><div class="av" id="av"></div><span id="who"></span><button class="lnk" id="signout">Sign out</button></div></div>
+  <div class="bar" id="bar"></div>
+  <div id="banner"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="g2"><div class="card"><h2>By campus</h2><div class="tw" id="bycampus"></div></div><div class="card"><h2>By category</h2><div id="bycat"></div></div></div>
+  <div class="g3"><div class="card"><h2>Tickets per week</h2><div id="weeks"></div><div class="note">Dark = full week · light = week so far</div></div>
+    <div class="card"><h2>Open tickets · oldest first</h2><div class="tw" id="open"></div></div></div>
+  <div class="note" id="foot"></div>
+</div></div>
+
+<script>
+(() => {
+  "use strict";
+  const SESSION = "gems-productivity-session";   // shared with the Reports Hub and the dashboards (same site)
+  const USERS = "/gems-team-productivity/users.json";
+  const $ = (s) => document.querySelector(s);
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const toB64 = (u) => { let s = ""; for (const x of new Uint8Array(u)) s += String.fromCharCode(x); return btoa(s); };
+  const enc = (s) => new TextEncoder().encode(s), utf8 = (b) => new TextDecoder().decode(b);
+  const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const uidOf = async (name) => hex(await crypto.subtle.digest("SHA-256", enc("gems-productivity:" + name.trim().toLowerCase()))).slice(0, 32);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(SESSION)); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem(SESSION, JSON.stringify(v)); } catch (e) {} },
+    clear() { try { localStorage.removeItem(SESSION); } catch (e) {} },
+  };
+  const OAEP = { name: "RSA-OAEP", hash: "SHA-256" };
+  const users = async () => (await fetch(USERS + "?t=" + Date.now(), { cache: "no-store" })).json();
+  async function derive(entry, pass) {
+    const base = await crypto.subtle.importKey("raw", enc(pass), "PBKDF2", false, ["deriveBits"]);
+    return crypto.subtle.deriveBits({ name: "PBKDF2", salt: b64(entry.salt), iterations: entry.iter, hash: "SHA-256" }, base, 256);
+  }
+  async function open(u, entry, raw) {
+    const kek = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    const kb = b64(entry.key);
+    const inner = JSON.parse(utf8(await crypto.subtle.decrypt({ name: "AES-GCM", iv: kb.slice(0, 12) }, kek, kb.slice(12))));
+    const pk = await crypto.subtle.importKey("pkcs8", b64(inner.pk), OAEP, false, ["decrypt"]);
+    const r = await fetch("d/" + u.slice(0, 16) + ".enc?t=" + Date.now(), { cache: "no-store" });
+    if (r.status === 404) return { name: inner.name, D: null };
+    const b = new Uint8Array(await r.arrayBuffer());
+    const k = await crypto.subtle.importKey("raw", await crypto.subtle.decrypt({ name: "RSA-OAEP" }, pk, b.slice(0, 256)), "AES-GCM", false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(256, 268) }, k, b.slice(268));
+    const D = JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+    return { name: inner.name, D };
+  }
+  const gate = () => { $("#gate").hidden = false; $("#app").hidden = true; $("#user").focus(); };
+  $("#signin").addEventListener("submit", async (e) => {
+    e.preventDefault(); $("#err").textContent = ""; $("#go").disabled = true; $("#go").textContent = "Signing in…";
+    try {
+      const u = await uidOf($("#user").value), entry = (await users())[u];
+      if (!entry) throw new Error("bad");
+      const raw = await derive(entry, $("#pass").value);
+      const r = await open(u, entry, raw);
+      if ($("#keep").checked) store.set({ u, k: toB64(raw) });
+      $("#pass").value = ""; show(r);
+    } catch (err) { $("#err").textContent = "That username and password didn't match. Check them and try again."; }
+    finally { $("#go").disabled = false; $("#go").textContent = "Sign in"; }
+  });
+  $("#signout").onclick = () => { store.clear(); location.reload(); };
+  (async () => {
+    const s = store.get();
+    if (s && s.u && s.k) try { const entry = (await users())[s.u]; if (entry) return show(await open(s.u, entry, b64(s.k))); } catch (e) {}
+    gate();
+  })();
+
+  // ---------- dashboard ----------
+  // ticket row: [id, campus, class, type, request, created, first_resp, resolved, status, past_sla, sla_met, rating, with]
+  let D = null, CAMP = -1, PER = "all";
+  const BR = { maroon: "var(--maroon)", navy: "var(--navy)", gold: "var(--gold)" };
+  const fmt = (n) => n.toLocaleString("en-IN");
+  const hrs = (s) => s == null ? "—" : (s / 3600 < 48 ? (s / 3600).toFixed(1) + " h" : (s / 86400).toFixed(1) + " d");
+  const days = (s) => s == null ? "—" : (s / 86400).toFixed(1) + " d";
+  const avg = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const rcls = (s) => s == null ? "" : s <= 6 * 3600 ? "ok" : s <= 12 * 3600 ? "warn" : "bad";
+  const istDay = (t) => { const d = new Date((t + 19800) * 1000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 1000 - 19800; };
+  function since() {
+    const now = Math.floor(Date.now() / 1000), d = new Date((now + 19800) * 1000);
+    if (PER === "week") { const dow = (d.getUTCDay() + 6) % 7; return istDay(now) - dow * 86400; }
+    if (PER === "month") return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) / 1000 - 19800;
+    return 0;
+  }
+  function show({ name, D: data }) {
+    $("#gate").hidden = true; $("#app").hidden = false;
+    $("#who").textContent = name || ""; $("#av").textContent = (name || "?").replace(/[^A-Za-z ]/g, "").split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "G";
+    if (!data) { $("#kpis").innerHTML = ""; $("#bar").innerHTML = ""; document.querySelectorAll(".g2,.g3").forEach((e) => e.hidden = true);
+      $("#banner").innerHTML = `<div class="banner">This login has no CareDesk campuses. Ask the admin to give it a campus on the Reports Hub; access updates within the hour.</div>`; return; }
+    D = data; if (D.campuses.length === 1) CAMP = 0; render();
+  }
+  function bar() {
+    const el = $("#bar"); el.innerHTML = "";
+    const pill = (txt, on, fn, dot) => { const b = document.createElement("button"); b.className = "pill" + (on ? " on" : ""); b.innerHTML = (dot ? `<span class="dot" style="background:${dot}"></span>` : "") + esc(txt); b.onclick = fn; el.append(b); };
+    if (D.campuses.length > 1) pill("All campuses", CAMP === -1, () => { CAMP = -1; render(); });
+    D.campuses.forEach((c, i) => pill(c.s, CAMP === i, () => { CAMP = i; render(); }, BR[c.b]));
+    const grp = document.createElement("span"); grp.className = "grp"; el.append(grp);
+    [["week", "This week"], ["month", "This month"], ["all", "Since launch"]].forEach(([k, t]) => { pill(t, PER === k, () => { PER = k; render(); }); grp.append(el.lastChild); });
+  }
+  function render() {
+    bar();
+    const full = D.access, from = since(), now = Math.floor(Date.now() / 1000);
+    const inC = (r) => CAMP === -1 || r[1] === CAMP;
+    const all = D.tickets.filter(inC), T = all.filter((r) => r[5] >= from);
+    const resp = T.filter((r) => r[6]).map((r) => r[6] - r[5]);
+    const resolved = T.filter((r) => r[7]);
+    const met = resolved.filter((r) => r[10] === true).length;
+    const rated = T.filter((r) => r[11] != null).map((r) => r[11]);
+    const openNow = all.filter((r) => full && !r[7]);
+    const appr = T.filter((r) => /appreciation/i.test(r[4])).length;
+    $("#banner").innerHTML = full ? "" : `<div class="banner">Ticket detail is limited: this CareDesk key can't open tickets yet, so counts come from the ticket email trail (no campus, status or rating). Add the key's user to the GEMS Management team in CareDesk to switch on full detail.</div>`;
+    const k = (l, v, d, cls) => `<div class="card k"><div class="l">${l}</div><div class="v">${v}</div><div class="d ${cls || ""}">${d}</div></div>`;
+    const pastN = openNow.filter((r) => r[9]).length;
+    $("#kpis").innerHTML = [
+      k("Tickets raised", fmt(T.length), PER === "all" ? "since launch" : PER === "week" ? "this week" : "this month"),
+      k("Open now", full ? openNow.length : "—", full ? (pastN ? pastN + " past SLA" : "none past SLA") : "needs ticket access", full && pastN ? "warn" : ""),
+      k("Avg first response", resp.length ? hrs(avg(resp)) : "—", resp.length + " replied", rcls(avg(resp))),
+      k("Resolved within SLA", full && resolved.length ? Math.round(100 * met / resolved.length) + "%" : "—", full ? met + " of " + resolved.length + " resolved" : "needs ticket access"),
+      k("Parent rating", rated.length ? avg(rated).toFixed(1) + '<span class="muted" style="font-size:14px"> /5</span>' : "—", rated.length + " ratings"),
+      k("Appreciation share", full && T.length ? Math.round(100 * appr / T.length) + "%" : "—", full ? appr + " of " + T.length : "needs ticket access"),
+    ].join("");
+    // by campus
+    const camps = D.campuses.map((c, i) => ({ c, i })).filter((x) => CAMP === -1 || x.i === CAMP);
+    const row = (label, st, rs, cls) => {
+      const r = rs.filter((x) => x[6]).map((x) => x[6] - x[5]), rv = rs.filter((x) => x[7]).map((x) => x[7] - x[5]), rt = rs.filter((x) => x[11] != null).map((x) => x[11]);
+      const op = full ? all.filter((x) => !x[7] && (label === null || x[1] === label)) : [];
+      const a = avg(r);
+      return `<tr class="${cls || ""}"><td class="l">${esc(st.name)}</td><td>${fmt(st.st)}</td>` + (full ? "" : `<td>${fmt(st.cl)}</td>`) + (full ? `<td>${rs.length}</td><td>${st.st ? (100 * rs.length / st.st).toFixed(1) : "—"}</td><td>${op.length}</td><td>${op.filter((x) => x[9]).length}</td><td class="${cls ? "" : rcls(a)}">${hrs(a)}</td><td>${days(avg(rv))}</td><td>${rt.length ? avg(rt).toFixed(1) : "—"}</td>` : "") + `</tr>`;
+    };
+    let h = `<table><tr><th class="l">Campus</th><th>Students</th>` + (full ? "" : `<th>Classes</th>`) + (full ? `<th>Tickets</th><th>Per 100</th><th>Open</th><th>Past SLA</th><th>1st response</th><th>Resolution</th><th>Rating</th>` : "") + `</tr>`;
+    camps.sort((a, b) => b.c.st - a.c.st).forEach(({ c, i }) => { h += row(i, { name: c.s, st: c.st, cl: c.cl }, T.filter((r) => r[1] === i)); });
+    if (camps.length > 1) h += row(null, { name: "All campuses", st: camps.reduce((s, x) => s + x.c.st, 0), cl: camps.reduce((s, x) => s + x.c.cl, 0) }, T, "tot");
+    $("#bycampus").innerHTML = h + "</table>";
+    // by category
+    const cat = {}; T.forEach((r) => cat[r[3]] = (cat[r[3]] || 0) + 1);
+    const cs = Object.entries(cat).sort((a, b) => b[1] - a[1]), mx = cs.length ? cs[0][1] : 1;
+    $("#bycat").innerHTML = cs.length ? cs.map(([n, v]) => `<div class="hb"><span class="n" title="${esc(n)}">${esc(n)}</span><span class="t"><span class="f" style="width:${100 * v / mx}%"></span></span><span class="c">${v}</span></div>`).join("") : `<div class="empty">No tickets in this period</div>`;
+    // weeks: last 6 IST weeks (Mon start), from all tickets of the campus filter
+    const d0 = new Date((now + 19800) * 1000), wk0 = istDay(now) - ((d0.getUTCDay() + 6) % 7) * 86400;
+    const W = []; for (let i = 5; i >= 0; i--) { const s = wk0 - i * 7 * 86400; W.push({ s, n: all.filter((r) => r[5] >= s && r[5] < s + 7 * 86400).length }); }
+    const wm = Math.max(1, ...W.map((w) => w.n));
+    $("#weeks").innerHTML = `<div class="cols">` + W.map((w, i) => { const dd = new Date((w.s + 19800) * 1000);
+      return `<div><b>${w.n}</b><i class="${i === 5 ? "r" : ""}" style="height:${Math.round(100 * w.n / wm)}px"></i>${i === 5 ? "This wk" : dd.getUTCDate() + " " + dd.toLocaleString("en-GB", { month: "short", timeZone: "UTC" })}</div>`; }).join("") + `</div>`;
+    // open tickets
+    if (!full) $("#open").innerHTML = `<div class="empty">Shows once CareDesk ticket access is switched on.</div>`;
+    else if (!openNow.length) $("#open").innerHTML = `<div class="empty">No open tickets</div>`;
+    else $("#open").innerHTML = `<table><tr><th class="l">#</th><th class="l">Campus</th><th class="l">Class</th><th class="l">Category</th><th class="l">With</th><th>Age</th><th>Status</th></tr>` +
+      openNow.slice().sort((a, b) => a[5] - b[5]).slice(0, 12).map((r) => `<tr><td class="l">${esc(r[0])}</td><td class="l">${esc(D.campuses[r[1]].s)}</td><td class="l">${esc(r[2])}</td><td class="l">${esc(r[3])}</td><td class="l">${esc(r[12])}</td><td>${days(now - r[5])}</td><td>${r[9] ? '<span class="tag o">Past SLA</span>' : r[8] === "Replied" ? '<span class="tag a">Replied</span>' : '<span class="tag">' + esc(r[8]) + "</span>"}</td></tr>`).join("") + `</table>` +
+      (openNow.length > 12 ? `<div class="note">${openNow.length - 12} more open</div>` : "");
+    const g = new Date(D.gen * 1000);
+    $("#foot").textContent = "Updated " + g.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + " IST · refreshes hourly · no parent, student or staff names are shown.";
+  }
+})();
+</script>
+</body></html>
